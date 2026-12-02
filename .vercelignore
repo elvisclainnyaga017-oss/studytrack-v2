@@ -37,3 +37,25 @@ uploads/
 
 # Local database import utility
 scripts/import-aiven.js
+# ==========================================
+# LOCAL TIDB MIGRATION UTILITIES
+# ==========================================
+create-tidb-database.js
+enable-tidb-checks.js
+export-local-schema.js
+export-local-schema-ordered.js
+import-tidb-schema.js
+
+# ==========================================
+# LOCAL DIAGNOSTIC UTILITIES
+# ==========================================
+inspect-date-columns.js
+load-tidb-env.js
+test-tidb-connection.js
+test-tidb-focus-query.js
+verify-tidb-schema.js
+
+# ==========================================
+# LOCAL BACKUPS
+# ==========================================
+index.html.before-seo

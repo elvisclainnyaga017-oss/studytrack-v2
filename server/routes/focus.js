@@ -205,9 +205,9 @@ router.get("/sessions", async (req, res) => {
             FROM focus_sessions
             WHERE user_id = ?
             ORDER BY completed_at DESC, id DESC
-            LIMIT ?
+            LIMIT ${limit}
             `,
-            [req.userId, limit]
+            [req.userId]
         );
 
         const sessions = rows.map((row) => ({

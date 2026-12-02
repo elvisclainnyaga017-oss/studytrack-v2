@@ -1,46 +1,89 @@
-# Node.js dependencies
+# ==========================================
+# NODE.JS DEPENDENCIES
+# ==========================================
 node_modules/
 
-# Environment variables and secrets
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
 .env
 .env.*
 .env*
 !.env.example
 
-# Logs
+# ==========================================
+# LOGS
+# ==========================================
 *.log
 npm-debug.log*
 
-# Uploaded profile images
+# ==========================================
+# UPLOADED PROFILE IMAGES
+# ==========================================
 uploads/
 public/uploads/
 
-# Visual Studio configuration
+# ==========================================
+# VISUAL STUDIO CONFIGURATION
+# ==========================================
 .vs/
 .vscode/
 
-# Vercel local configuration
+# ==========================================
+# VERCEL LOCAL CONFIGURATION
+# ==========================================
 .vercel/
 
-# Operating system files
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
 .DS_Store
 Thumbs.db
 
-# Temporary diagnostic scripts
+# ==========================================
+# TEMPORARY DIAGNOSTIC SCRIPTS
+# ==========================================
 check-session-count.js
 check-sessions.js
 
-# Database backups and exports
+# ==========================================
+# DATABASE BACKUPS AND LOCAL EXPORTS
+# ==========================================
 studytrack_v2_aiven.sql
 studytrack_v2_aiven_mysql.sql
 studytrack_v2_backup.sql
+database/local-schema-export.sql
 
-# Local database import utility
+# Keep the TiDB schema reference in Git.
+!database/tidb-schema.sql
+
+# ==========================================
+# LOCAL DATABASE MIGRATION UTILITIES
+# ==========================================
 scripts/import-aiven.js
+create-tidb-database.js
+enable-tidb-checks.js
+export-local-schema.js
+export-local-schema-ordered.js
+import-tidb-schema.js
 
-# Backup files
+# ==========================================
+# LOCAL DIAGNOSTIC UTILITIES
+# ==========================================
+inspect-date-columns.js
+load-tidb-env.js
+test-tidb-connection.js
+test-tidb-focus-query.js
+verify-tidb-schema.js
+
+# ==========================================
+# BACKUP FILES
+# ==========================================
 *.bak
 *.backup*
+index.html.before-seo
 
-# Empty temporary file
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
 server/NewFile

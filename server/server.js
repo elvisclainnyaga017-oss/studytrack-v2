@@ -15,6 +15,7 @@
 // ==================================================
 
 const path = require("path");
+const crypto = require("crypto");
 const dotenv = require("dotenv");
 
 // Load the main environment configuration first.
@@ -67,6 +68,65 @@ app.use(express.json());
 app.use(express.urlencoded({
     extended: true
 }));
+// ==================================================
+// PROTECTED EXPIRED SESSION CLEANUP
+// ==================================================
+
+app.get("/api/cron/cleanup-sessions", async (req, res) => {
+    try {
+        const expectedToken = process.env.CRON_SECRET;
+
+        if (!expectedToken) {
+            return res.status(500).json({
+                success: false,
+                message: "Cleanup authentication is not configured."
+            });
+        }
+
+        const authHeader = req.get("authorization") || "";
+
+        const suppliedToken = authHeader.startsWith("Bearer ")
+            ? authHeader.slice(7)
+            : "";
+
+        const expectedBuffer = Buffer.from(expectedToken, "utf8");
+        const suppliedBuffer = Buffer.from(suppliedToken, "utf8");
+
+        if (
+            suppliedBuffer.length !== expectedBuffer.length ||
+            !crypto.timingSafeEqual(suppliedBuffer, expectedBuffer)
+        ) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized."
+            });
+        }
+
+        const currentTime = Math.floor(Date.now() / 1000);
+
+        const [result] = await db.execute(
+            "DELETE FROM sessions WHERE expires < ?",
+            [currentTime]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Expired sessions cleaned successfully.",
+            deletedSessions: result.affectedRows
+        });
+
+    } catch (error) {
+        console.error(
+            "Session cleanup failed:",
+            error.message
+        );
+
+        return res.status(500).json({
+            success: false,
+            message: "Session cleanup failed."
+        });
+    }
+});
 
 // ==================================================
 // SESSION CONFIGURATION
@@ -83,7 +143,7 @@ if (!process.env.SESSION_SECRET) {
 
 const sessionStore = new MySQLStore(
     {
-        clearExpired: true,
+        clearExpired: false,
 
         checkExpirationInterval: 15 * 60 * 1000,
 

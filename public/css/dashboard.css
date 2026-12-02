@@ -1834,4 +1834,222 @@ body {
     }
 }
 
+/* =========================================================
+   27. STUDYTRACK V2 — SHARED DESIGN FOUNDATION
+   UI STANDARDISATION — STAGE 1
+   ========================================================= */
 
+/* ---------------------------------------------------------
+   ADDITIONAL DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+    --brand-primary: #004225;
+    --brand-secondary: #075b37;
+    --brand-accent: #8bd4a6;
+    --content-max-width: 1550px;
+    --content-padding-desktop: 38px;
+    --content-padding-tablet: 26px;
+    --content-padding-mobile: 16px;
+    --control-height: 42px;
+    --control-radius: 10px;
+    --card-border: 1px solid var(--border);
+    --card-background: var(--surface);
+    --focus-ring: 0 0 0 3px rgba(47, 138, 91, 0.22);
+}
+
+    :root[data-theme="night"] {
+        --focus-ring: 0 0 0 3px rgba(139, 212, 166, 0.25);
+    }
+
+
+/* ---------------------------------------------------------
+   CONSISTENT TYPOGRAPHY
+   --------------------------------------------------------- */
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.35;
+}
+
+p {
+    overflow-wrap: break-word;
+}
+
+
+/* ---------------------------------------------------------
+   CONSISTENT FORM CONTROLS
+   --------------------------------------------------------- */
+
+input,
+textarea,
+select {
+    max-width: 100%;
+    border-radius: var(--control-radius);
+}
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+    }
+
+button {
+    touch-action: manipulation;
+}
+
+
+/* ---------------------------------------------------------
+   CONSISTENT BUTTON INTERACTIONS
+   --------------------------------------------------------- */
+
+.primary-button,
+.logout-button,
+.menu-button,
+.theme-option {
+    -webkit-tap-highlight-color: transparent;
+}
+
+    .primary-button:focus-visible,
+    .logout-button:focus-visible,
+    .theme-option:focus-visible,
+    .menu-button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+    }
+
+
+/* ---------------------------------------------------------
+   SHARED HEADER IMPROVEMENTS
+   --------------------------------------------------------- */
+
+.topbar {
+    min-width: 0;
+}
+
+.topbar-left {
+    flex: 1 1 auto;
+}
+
+.topbar-right {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+}
+
+    .breadcrumb strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.menu-button {
+    flex: 0 0 auto;
+}
+
+
+/* ---------------------------------------------------------
+   CONSISTENT CARD SURFACES
+   --------------------------------------------------------- */
+
+.overview-card,
+.account-information {
+    border: var(--card-border);
+    background: var(--card-background);
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE HEADER REFINEMENTS
+   --------------------------------------------------------- */
+
+@media (max-width: 850px) {
+    .topbar {
+        gap: 12px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        gap: 8px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .topbar-left {
+        flex: 1 1 auto;
+        gap: 8px;
+    }
+
+    .topbar-right {
+        flex: 0 0 auto;
+        gap: 6px;
+    }
+
+    .menu-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .breadcrumb {
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .theme-switcher {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .topbar {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .menu-button {
+        width: 33px;
+        height: 35px;
+    }
+
+    .theme-option {
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

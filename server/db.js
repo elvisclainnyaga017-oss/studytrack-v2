@@ -1,7 +1,7 @@
 // ==================================================
 // STUDYTRACK V2
 // DATABASE CONNECTION
-// Supports local MariaDB and production Aiven MySQL
+// Supports local MariaDB, Aiven MySQL and TiDB Cloud
 // ==================================================
 
 "use strict";
@@ -28,9 +28,18 @@ const databaseConfig = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
 
+    // Connection management
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+
+    // Connection timeout
+    connectTimeout: 15000,
+
+    // Close idle connections before TiDB's
+    // AWS public endpoint idle timeout.
+    maxIdle: 1,
+    idleTimeout: 240000
 };
 
 
