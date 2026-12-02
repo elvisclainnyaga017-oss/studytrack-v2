@@ -166,6 +166,27 @@ const sessionStore = new MySQLStore(
     db
 );
 
+// ==================================================
+// SESSION STORE READINESS
+// ==================================================
+
+// Capture the session store initialization promise.
+
+const sessionStoreReady = sessionStore.onReady();
+
+// Wait for successful initialization before processing
+// requests that depend on session functionality.
+
+app.use((req, res, next) => {
+    sessionStoreReady
+        .then(() => next())
+        .catch(next);
+});
+
+// ==================================================
+// EXPRESS SESSION MIDDLEWARE
+// ==================================================
+
 app.use(session({
     name: "connect.sid",
 
@@ -187,7 +208,6 @@ app.use(session({
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
-
 // ==================================================
 // SERVE FRONTEND FILES LOCALLY
 // ==================================================
@@ -256,7 +276,7 @@ async function startServer() {
         connection = null;
 
         // Wait until the persistent session store is ready.
-        await sessionStore.onReady();
+        await sessionStoreReady;
 
         console.log("MySQL session store: Ready");
 
