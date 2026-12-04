@@ -822,6 +822,8 @@ router.delete("/picture", async (req, res) => {
 // ==================================================
 
 router.patch("/password", async (req, res) => {
+    let connection;
+
     try {
         const {
             currentPassword,
@@ -852,17 +854,24 @@ router.patch("/password", async (req, res) => {
             });
         }
 
-        const [rows] = await db.execute(
+        connection = await db.getConnection();
+
+        await connection.beginTransaction();
+
+        const [rows] = await connection.execute(
             `
             SELECT password_hash
             FROM users
             WHERE id = ?
             LIMIT 1
+            FOR UPDATE
             `,
             [req.userId]
         );
 
         if (rows.length === 0) {
+            await connection.rollback();
+
             return res.status(404).json({
                 success: false,
                 message: "Your account could not be found."
@@ -875,6 +884,8 @@ router.patch("/password", async (req, res) => {
         );
 
         if (!passwordMatches) {
+            await connection.rollback();
+
             return res.status(400).json({
                 success: false,
                 message: "Your current password is incorrect."
@@ -886,7 +897,7 @@ router.patch("/password", async (req, res) => {
             BCRYPT_ROUNDS
         );
 
-        const [updateResult] = await db.execute(
+        const [updateResult] = await connection.execute(
             `
             UPDATE users
             SET password_hash = ?
@@ -899,26 +910,72 @@ router.patch("/password", async (req, res) => {
         );
 
         if (updateResult.affectedRows === 0) {
+            await connection.rollback();
+
             return res.status(404).json({
                 success: false,
                 message: "Your account could not be found."
             });
         }
 
+        // Invalidate every other session belonging to this user.
+        // Preserve the session currently changing the password.
+
+        const [sessionResult] = await connection.execute(
+            `
+            DELETE FROM sessions
+            WHERE session_id <> ?
+            AND CAST(
+                JSON_UNQUOTE(
+                    CASE
+                        WHEN JSON_VALID(data) = 1
+                        THEN JSON_EXTRACT(data, '$.user.id')
+                        ELSE NULL
+                    END
+                ) AS UNSIGNED
+            ) = ?
+            `,
+            [
+                req.sessionID,
+                req.userId
+            ]
+        );
+
+        await connection.commit();
+
+        console.log(
+            `Password changed for user ${req.userId}. Other sessions invalidated: ${sessionResult.affectedRows}`
+        );
+
         return res.status(200).json({
             success: true,
-            message: "Your password has been changed successfully."
+            message: "Your password has been changed successfully. Other active sessions have been signed out."
         });
 
     } catch (error) {
+        if (connection) {
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error(
+                    "Password-change rollback failed:",
+                    rollbackError.message
+                );
+            }
+        }
+
         return handleProfileError(
             res,
             error,
             "Unable to change your password."
         );
+
+    } finally {
+        if (connection) {
+            connection.release();
+        }
     }
 });
-
 
 // ==================================================
 // EXPORT ROUTER
