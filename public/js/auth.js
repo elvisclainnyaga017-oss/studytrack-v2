@@ -153,6 +153,31 @@ if (loginForm) {
     const passwordInput = document.getElementById("loginPassword");
     const messageElement = document.getElementById("loginMessage");
     const submitButton = document.getElementById("loginButton");
+    // Show or hide the login password.
+    const togglePasswordButton = document.getElementById("toggleLoginPassword");
+    const eyeIcon = togglePasswordButton?.querySelector(".eye-icon");
+    const eyeOffIcon = togglePasswordButton?.querySelector(".eye-off-icon");
+
+    if (togglePasswordButton && passwordInput && eyeIcon && eyeOffIcon) {
+        togglePasswordButton.addEventListener("click", function () {
+            const shouldShowPassword = passwordInput.type === "password";
+
+            passwordInput.type = shouldShowPassword ? "text" : "password";
+
+            togglePasswordButton.setAttribute(
+                "aria-label",
+                shouldShowPassword ? "Hide password" : "Show password"
+            );
+
+            togglePasswordButton.setAttribute(
+                "aria-pressed",
+                String(shouldShowPassword)
+            );
+
+            eyeIcon.style.display = shouldShowPassword ? "block" : "none";
+            eyeOffIcon.style.display = shouldShowPassword ? "none" : "block";
+        });
+    }
 
     loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();

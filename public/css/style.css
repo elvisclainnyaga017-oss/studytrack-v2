@@ -606,3 +606,59 @@ body:has(#registerForm) .form-legal {
         animation-iteration-count: 1 !important;
     }
 }
+/* =========================================================
+   LOGIN SHOW / HIDE PASSWORD
+   ========================================================= */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+    .password-input-wrapper input {
+        padding-right: 48px !important;
+    }
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #64756a;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+    .password-toggle:hover {
+        color: #004225;
+        background: #f0f5f1;
+    }
+
+    .password-toggle:focus-visible {
+        outline: 2px solid #004225;
+        outline-offset: 2px;
+    }
+
+    .password-toggle svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+        .password-toggle[hidden],
+        .password-toggle svg[hidden] {
+            display: none;
+        }
