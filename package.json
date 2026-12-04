@@ -21,5 +21,14 @@
     "express-session": "^1.19.0",
     "multer": "^2.5.0",
     "mysql2": "^3.24.5"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "^4.6.6"
+    },
+    "mysql2": "$mysql2"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
