@@ -30,9 +30,10 @@
 
    
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/workspace-header.css">
 </head>
 
-<body class="goals-document">
+<body class="goals-document workspace-page">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDB8DPM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -64,7 +65,7 @@
                    class="nav-link"
                    data-tooltip="Dashboard">
 
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true">&#8962;</span>
                     <span>Dashboard</span>
 
                 </a>
@@ -74,7 +75,7 @@
                    aria-current="page"
                    data-tooltip="My Goals">
 
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true">&#9678;</span>
                     <span>My Goals</span>
 
                 </a>
@@ -83,7 +84,7 @@
                    class="nav-link"
                    data-tooltip="Habits">
 
-                    <span class="nav-icon" aria-hidden="true">↻</span>
+                    <span class="nav-icon" aria-hidden="true">&#8635;</span>
                     <span>Habits</span>
 
                 </a>
@@ -92,7 +93,7 @@
                    class="nav-link"
                    data-tooltip="Tasks">
 
-                    <span class="nav-icon" aria-hidden="true">☷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9783;</span>
                     <span>Tasks</span>
 
                 </a>
@@ -101,7 +102,7 @@
                    class="nav-link"
                    data-tooltip="Reminders">
 
-                    <span class="nav-icon" aria-hidden="true">♧</span>
+                    <span class="nav-icon" aria-hidden="true">&#9831;</span>
                     <span>Reminders</span>
 
                 </a>
@@ -110,7 +111,7 @@
                    class="nav-link"
                    data-tooltip="Focus Timer">
 
-                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9719;</span>
                     <span>Focus Timer</span>
 
                 </a>
@@ -122,7 +123,7 @@
 
                 <div class="sidebar-tip">
 
-                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <span class="tip-icon" aria-hidden="true">&#10022;</span>
 
                     <p class="tip-heading">A little reminder</p>
 
@@ -146,7 +147,7 @@
 
                     </span>
 
-                    <span class="profile-arrow" aria-hidden="true">›</span>
+                    <span class="profile-arrow" aria-hidden="true">&#8250;</span>
 
                 </a>
 
@@ -154,7 +155,7 @@
                         class="logout-button sidebar-logout"
                         id="logoutButton">
 
-                    <span aria-hidden="true">↪</span>
+                    <span aria-hidden="true">&#8618;</span>
                     <span>Sign out</span>
 
                 </button>
@@ -168,74 +169,81 @@
         <main class="main-area">
 
             <!-- TOP HEADER -->
-            <header class="topbar">
+            <header class="topbar workspace-header">
 
-                <div class="topbar-left">
+    <div class="topbar-left workspace-header-left">
 
-                    <button type="button"
-                            class="menu-button"
-                            id="menuButton"
-                            aria-label="Toggle navigation"
-                            aria-controls="sidebar"
-                            aria-expanded="true">
+        <button type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
 
-                        <span></span>
-                        <span></span>
-                        <span></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
 
-                    </button>
+        </button>
 
-                    <div class="breadcrumb">
-                        <span>Workspace</span>
-                        <span class="breadcrumb-separator" aria-hidden="true">/</span>
-                        <strong>My Goals</strong>
-                    </div>
+        <div class="workspace-heading">
 
-                </div>
+            <div class="workspace-breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span>
+                <span class="workspace-breadcrumb-divider" aria-hidden="true">/</span>
+            </div>
 
+            <h1 class="workspace-page-title">My Goals</h1>
 
-                <div class="topbar-right">
+        </div>
 
-                    <div class="date-display">
-                        <span class="date-icon" aria-hidden="true">◷</span>
-                        <span id="currentDate"></span>
-                    </div>
+    </div>
 
-                    <div class="theme-switcher theme-controls"
-                         role="group"
-                         aria-label="Appearance">
+    <div class="topbar-right workspace-header-right">
 
-                        <button type="button"
-                                id="dayThemeButton"
-                                class="theme-option theme-button"
-                                data-theme-choice="day"
-                                aria-label="Use day theme"
-                                aria-pressed="true"
-                                title="Day theme">
+        <div class="date-display workspace-date" aria-label="Current date">
 
-                            <span aria-hidden="true">☀</span>
-                            <span>Day</span>
+            <span class="workspace-date-icon" aria-hidden="true"></span>
 
-                        </button>
+            <span id="currentDate">Loading date...</span>
 
-                        <button type="button"
-                                id="nightThemeButton"
-                                class="theme-option theme-button"
-                                data-theme-choice="night"
-                                aria-label="Use night theme"
-                                aria-pressed="false"
-                                title="Night theme">
+        </div>
 
-                            <span aria-hidden="true">☾</span>
-                            <span>Night</span>
+        <div class="theme-switcher workspace-theme-switcher"
+             role="group"
+             aria-label="Appearance">
 
-                        </button>
+            <button type="button"
+                    class="theme-option theme-button active"
+                    id="dayThemeButton"
+                    data-theme-choice="day"
+                    aria-label="Use day theme"
+                    aria-pressed="true"
+                    title="Day theme">
 
-                    </div>
+                <span aria-hidden="true">&#9728;</span>
+                <span>Day</span>
 
-                </div>
+            </button>
 
-            </header>
+            <button type="button"
+                    class="theme-option theme-button"
+                    id="nightThemeButton"
+                    data-theme-choice="night"
+                    aria-label="Use night theme"
+                    aria-pressed="false"
+                    title="Night theme">
+
+                <span aria-hidden="true">&#9790;</span>
+                <span>Night</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
 
 
             <!-- GOALS PAGE CONTENT -->
@@ -263,7 +271,7 @@
                             class="primary-button"
                             id="openGoalFormButton">
 
-                        <span aria-hidden="true">＋</span>
+                        <span aria-hidden="true">&#65291;</span>
                         Create a goal
 
                     </button>
@@ -287,7 +295,7 @@
 
                         <div class="summary-card-top">
                             <span class="summary-label">Total goals</span>
-                            <span class="summary-icon" aria-hidden="true">◎</span>
+                            <span class="summary-icon" aria-hidden="true">&#9678;</span>
                         </div>
 
                         <strong class="summary-number"
@@ -302,7 +310,7 @@
 
                         <div class="summary-card-top">
                             <span class="summary-label">In progress</span>
-                            <span class="summary-icon" aria-hidden="true">↗</span>
+                            <span class="summary-icon" aria-hidden="true">&#8599;</span>
                         </div>
 
                         <strong class="summary-number"
@@ -319,7 +327,7 @@
 
                         <div class="summary-card-top">
                             <span class="summary-label">Completed</span>
-                            <span class="summary-icon" aria-hidden="true">✓</span>
+                            <span class="summary-icon" aria-hidden="true">&#10003;</span>
                         </div>
 
                         <strong class="summary-number"
@@ -336,7 +344,7 @@
 
                         <div class="summary-card-top">
                             <span class="summary-label">Overall progress</span>
-                            <span class="summary-icon" aria-hidden="true">◷</span>
+                            <span class="summary-icon" aria-hidden="true">&#9719;</span>
                         </div>
 
                         <strong class="summary-number"
@@ -384,7 +392,7 @@
                                 id="closeGoalFormButton"
                                 aria-label="Close goal form">
 
-                            ×
+                            &#215;
 
                         </button>
 
@@ -449,17 +457,17 @@
 
                                 <select id="goalProgress" name="progress">
 
-                                    <option value="0">0% — Not started</option>
+                                    <option value="0">0% &#8212; Not started</option>
                                     <option value="10">10%</option>
                                     <option value="20">20%</option>
                                     <option value="30">30%</option>
                                     <option value="40">40%</option>
-                                    <option value="50">50% — Halfway there</option>
+                                    <option value="50">50% &#8212; Halfway there</option>
                                     <option value="60">60%</option>
                                     <option value="70">70%</option>
                                     <option value="80">80%</option>
                                     <option value="90">90%</option>
-                                    <option value="100">100% — Completed</option>
+                                    <option value="100">100% &#8212; Completed</option>
 
                                 </select>
 
@@ -527,7 +535,7 @@
                                 Search goals
                             </label>
 
-                            <span aria-hidden="true">⌕</span>
+                            <span aria-hidden="true">&#8981;</span>
 
                             <input type="search"
                                    id="goalSearch"
@@ -586,7 +594,7 @@
                     <!-- EMPTY STATE -->
                     <div class="goals-empty" id="goalsEmpty" hidden>
 
-                        <div class="empty-icon" aria-hidden="true">◎</div>
+                        <div class="empty-icon" aria-hidden="true">&#9678;</div>
 
                         <h3 id="emptyStateHeading">
                             Your next achievement starts here.

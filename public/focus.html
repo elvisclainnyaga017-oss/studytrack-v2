@@ -28,9 +28,10 @@
     <script src="/js/sidebar-account.js" defer></script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/workspace-header.css">
 </head>
 
-<body>
+<body class="workspace-page">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDB8DPM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -61,35 +62,35 @@
                 <a href="/dashboard.html"
                    class="nav-link"
                    data-tooltip="Dashboard">
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true">&#8962;</span>
                     <span class="nav-link-text">Dashboard</span>
                 </a>
 
                 <a href="/goals.html"
                    class="nav-link"
                    data-tooltip="My Goals">
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true">&#9678;</span>
                     <span class="nav-link-text">My Goals</span>
                 </a>
 
                 <a href="/habits.html"
                    class="nav-link"
                    data-tooltip="Habits">
-                    <span class="nav-icon" aria-hidden="true">↻</span>
+                    <span class="nav-icon" aria-hidden="true">&#8635;</span>
                     <span class="nav-link-text">Habits</span>
                 </a>
 
                 <a href="/tasks.html"
                    class="nav-link"
                    data-tooltip="Tasks">
-                    <span class="nav-icon" aria-hidden="true">☷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9783;</span>
                     <span class="nav-link-text">Tasks</span>
                 </a>
 
                 <a href="/reminders.html"
                    class="nav-link"
                    data-tooltip="Reminders">
-                    <span class="nav-icon" aria-hidden="true">♧</span>
+                    <span class="nav-icon" aria-hidden="true">&#9831;</span>
                     <span class="nav-link-text">Reminders</span>
                 </a>
 
@@ -97,7 +98,7 @@
                    class="nav-link active"
                    aria-current="page"
                    data-tooltip="Focus Timer">
-                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9719;</span>
                     <span class="nav-link-text">Focus Timer</span>
                 </a>
 
@@ -106,7 +107,7 @@
             <div class="sidebar-bottom">
 
                 <section class="sidebar-tip" aria-label="A little reminder">
-                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <span class="tip-icon" aria-hidden="true">&#10022;</span>
                     <h2 class="tip-heading">A little reminder</h2>
                     <p class="tip-text">Small, consistent steps lead to meaningful progress.</p>
                 </section>
@@ -125,7 +126,7 @@
                         class="sidebar-logout"
                         id="logoutButton"
                         data-tooltip="Sign out">
-                    <span class="logout-icon" aria-hidden="true">↪</span>
+                    <span class="logout-icon" aria-hidden="true">&#8618;</span>
                     <span class="sidebar-logout-text">Sign out</span>
                 </button>
 
@@ -141,60 +142,81 @@
 
             <!-- TOP BAR -->
 
-            <header class="topbar">
+            <header class="topbar workspace-header">
 
-                <div class="topbar-left">
-                    <button type="button"
-                            class="menu-button"
-                            id="menuButton"
-                            aria-label="Toggle navigation"
-                            aria-controls="sidebar"
-                            aria-expanded="true">
-                        <span class="menu-button-bar" aria-hidden="true"></span>
-                        <span class="menu-button-bar" aria-hidden="true"></span>
-                        <span class="menu-button-bar" aria-hidden="true"></span>
-                    </button>
+    <div class="topbar-left workspace-header-left">
 
-                    <div class="page-heading">
-                        <span class="page-eyebrow">STUDYTRACK WORKSPACE</span>
-                        <h1>Focus Timer</h1>
-                    </div>
-                </div>
+        <button type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
 
-                <div class="focus-date topbar-date" aria-label="Current date">
-                    <span class="focus-date-icon" aria-hidden="true">◷</span>
-                    <span id="focusCurrentDate">Loading date...</span>
-                </div>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
 
-                <div class="topbar-right">
+        </button>
 
-                    <div class="theme-switcher"
-                         role="group"
-                         aria-label="Choose appearance">
+        <div class="workspace-heading">
 
-                        <button type="button"
-                                class="theme-button"
-                                id="dayThemeButton"
-                                data-theme-choice="day"
-                                aria-pressed="true">
-                            <span aria-hidden="true">☀</span>
-                            <span>Day</span>
-                        </button>
+            <div class="workspace-breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span>
+                <span class="workspace-breadcrumb-divider" aria-hidden="true">/</span>
+            </div>
 
-                        <button type="button"
-                                class="theme-button"
-                                id="nightThemeButton"
-                                data-theme-choice="night"
-                                aria-pressed="false">
-                            <span aria-hidden="true">☾</span>
-                            <span>Night</span>
-                        </button>
+            <h1 class="workspace-page-title">Focus Timer</h1>
 
-                    </div>
+        </div>
 
-                </div>
+    </div>
 
-            </header>
+    <div class="topbar-right workspace-header-right">
+
+        <div class="date-display workspace-date" aria-label="Current date">
+
+            <span class="workspace-date-icon" aria-hidden="true"></span>
+
+            <span id="focusCurrentDate">Loading date...</span>
+
+        </div>
+
+        <div class="theme-switcher workspace-theme-switcher"
+             role="group"
+             aria-label="Appearance">
+
+            <button type="button"
+                    class="theme-option theme-button active"
+                    id="dayThemeButton"
+                    data-theme-choice="day"
+                    aria-label="Use day theme"
+                    aria-pressed="true"
+                    title="Day theme">
+
+                <span aria-hidden="true">&#9728;</span>
+                <span>Day</span>
+
+            </button>
+
+            <button type="button"
+                    class="theme-option theme-button"
+                    id="nightThemeButton"
+                    data-theme-choice="night"
+                    aria-label="Use night theme"
+                    aria-pressed="false"
+                    title="Night theme">
+
+                <span aria-hidden="true">&#9790;</span>
+                <span>Night</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
 
             <!-- =====================================
                  PAGE CONTENT
@@ -257,7 +279,7 @@
                                         class="focus-mode-button is-active"
                                         data-session-type="focus"
                                         aria-pressed="true">
-                                    <span aria-hidden="true">◎</span>
+                                    <span aria-hidden="true">&#9678;</span>
                                     Focus
                                 </button>
 
@@ -265,7 +287,7 @@
                                         class="focus-mode-button"
                                         data-session-type="short_break"
                                         aria-pressed="false">
-                                    <span aria-hidden="true">☕</span>
+                                    <span aria-hidden="true">&#9749;</span>
                                     Short Break
                                 </button>
 
@@ -273,7 +295,7 @@
                                         class="focus-mode-button"
                                         data-session-type="long_break"
                                         aria-pressed="false">
-                                    <span aria-hidden="true">✳</span>
+                                    <span aria-hidden="true">&#10035;</span>
                                     Long Break
                                 </button>
 
@@ -320,14 +342,14 @@
                                 <button type="button"
                                         class="focus-button focus-button-primary"
                                         id="startPauseButton">
-                                    <span class="focus-button-icon" id="startPauseIcon" aria-hidden="true">▶</span>
+                                    <span class="focus-button-icon" id="startPauseIcon" aria-hidden="true">&#9654;</span>
                                     <span id="startPauseLabel">Start Focus</span>
                                 </button>
 
                                 <button type="button"
                                         class="focus-button focus-button-secondary"
                                         id="resetTimerButton">
-                                    <span aria-hidden="true">↺</span>
+                                    <span aria-hidden="true">&#8634;</span>
                                     Reset
                                 </button>
 
@@ -335,7 +357,7 @@
                                         class="focus-button focus-button-secondary"
                                         id="skipSessionButton">
                                     Skip
-                                    <span aria-hidden="true">→</span>
+                                    <span aria-hidden="true">&#8594;</span>
                                 </button>
 
                             </div>
@@ -358,7 +380,7 @@
                                     <h2>Timer settings</h2>
                                 </div>
 
-                                <span class="focus-settings-icon" aria-hidden="true">⚙</span>
+                                <span class="focus-settings-icon" aria-hidden="true">&#9881;</span>
                             </div>
 
                             <p class="focus-settings-description">
@@ -424,7 +446,7 @@
                             </form>
 
                             <div class="focus-settings-note">
-                                <span aria-hidden="true">ⓘ</span>
+                                <span aria-hidden="true">&#9432;</span>
                                 <p>
                                     Changing a duration updates the selected
                                     session when you save your settings.
@@ -456,7 +478,7 @@
                             <article class="focus-stat-card">
                                 <div class="focus-stat-icon focus-stat-icon-sessions"
                                      aria-hidden="true">
-                                    ◎
+                                    &#9678;
                                 </div>
 
                                 <div class="focus-stat-content">
@@ -466,7 +488,7 @@
 
                                     <strong class="focus-stat-value"
                                             id="completedFocusSessions">
-                                        —
+                                        &#8212;
                                     </strong>
 
                                     <span class="focus-stat-description">
@@ -478,7 +500,7 @@
                             <article class="focus-stat-card">
                                 <div class="focus-stat-icon focus-stat-icon-time"
                                      aria-hidden="true">
-                                    ◷
+                                    &#9719;
                                 </div>
 
                                 <div class="focus-stat-content">
@@ -488,7 +510,7 @@
 
                                     <strong class="focus-stat-value"
                                             id="totalFocusTime">
-                                        —
+                                        &#8212;
                                     </strong>
 
                                     <span class="focus-stat-description">
@@ -500,7 +522,7 @@
                             <article class="focus-stat-card">
                                 <div class="focus-stat-icon focus-stat-icon-breaks"
                                      aria-hidden="true">
-                                    ☕
+                                    &#9749;
                                 </div>
 
                                 <div class="focus-stat-content">
@@ -510,7 +532,7 @@
 
                                     <strong class="focus-stat-value"
                                             id="completedBreakSessions">
-                                        —
+                                        &#8212;
                                     </strong>
 
                                     <span class="focus-stat-description">
@@ -539,7 +561,7 @@
                             <button type="button"
                                     class="focus-history-refresh"
                                     id="refreshFocusHistoryButton">
-                                <span aria-hidden="true">↻</span>
+                                <span aria-hidden="true">&#8635;</span>
                                 Refresh
                             </button>
                         </div>
@@ -592,7 +614,7 @@
                     <section class="focus-encouragement">
 
                         <div class="focus-encouragement-icon" aria-hidden="true">
-                            ✦
+                            &#10022;
                         </div>
 
                         <div>

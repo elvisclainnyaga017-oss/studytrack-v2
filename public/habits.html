@@ -29,9 +29,10 @@
     <script src="/js/habits.js" defer></script>
     <script src="/js/sidebar-account.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/workspace-header.css">
 </head>
 
-<body>
+<body class="workspace-page">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDB8DPM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -69,7 +70,7 @@
                    class="nav-link"
                    data-tooltip="Dashboard">
 
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true">&#8962;</span>
 
                     <span>Dashboard</span>
 
@@ -80,7 +81,7 @@
                    class="nav-link"
                    data-tooltip="My Goals">
 
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true">&#9678;</span>
 
                     <span>My Goals</span>
 
@@ -92,7 +93,7 @@
                    aria-current="page"
                    data-tooltip="Habits">
 
-                    <span class="nav-icon" aria-hidden="true">↻</span>
+                    <span class="nav-icon" aria-hidden="true">&#8635;</span>
 
                     <span>Habits</span>
 
@@ -103,7 +104,7 @@
                    class="nav-link"
                    data-tooltip="Tasks">
 
-                    <span class="nav-icon" aria-hidden="true">☷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9783;</span>
 
                     <span>Tasks</span>
 
@@ -114,7 +115,7 @@
                    class="nav-link"
                    data-tooltip="Reminders">
 
-                    <span class="nav-icon" aria-hidden="true">♧</span>
+                    <span class="nav-icon" aria-hidden="true">&#9831;</span>
 
                     <span>Reminders</span>
 
@@ -125,7 +126,7 @@
                    class="nav-link"
                    data-tooltip="Focus Timer">
 
-                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9719;</span>
 
                     <span>Focus Timer</span>
 
@@ -139,7 +140,7 @@
                 <!-- PRODUCTIVITY TIP -->
                 <div class="sidebar-tip">
 
-                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <span class="tip-icon" aria-hidden="true">&#10022;</span>
 
                     <p class="tip-heading">A little reminder</p>
 
@@ -168,7 +169,7 @@
 
                     </span>
 
-                    <span class="profile-arrow" aria-hidden="true">›</span>
+                    <span class="profile-arrow" aria-hidden="true">&#8250;</span>
 
                 </a>
 
@@ -176,7 +177,7 @@
                 <button type="button"
                         class="logout-button sidebar-logout"
                         id="logoutButton">
-                    ↪ Sign out
+                    &#8618; Sign out
                 </button>
 
             </div>
@@ -187,83 +188,81 @@
         <div class="main-area">
 
             <!-- HEADER -->
-            <header class="topbar">
+            <header class="topbar workspace-header">
 
-                <div class="topbar-left">
+    <div class="topbar-left workspace-header-left">
 
-                    <!-- SIDEBAR TOGGLE -->
-                    <button type="button"
-                            class="menu-button"
-                            id="menuButton"
-                            aria-label="Toggle navigation"
-                            aria-controls="sidebar"
-                            aria-expanded="true">
+        <button type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
 
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
 
-                    </button>
+        </button>
 
-                    <!-- BREADCRUMB -->
-                    <div class="breadcrumb" aria-label="Breadcrumb">
+        <div class="workspace-heading">
 
-                        <span>Workspace</span>
+            <div class="workspace-breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span>
+                <span class="workspace-breadcrumb-divider" aria-hidden="true">/</span>
+            </div>
 
-                        <span class="breadcrumb-divider"
-                              aria-hidden="true">/</span>
+            <h1 class="workspace-page-title">Habits</h1>
 
-                        <strong>Habits</strong>
+        </div>
 
-                    </div>
+    </div>
 
-                </div>
+    <div class="topbar-right workspace-header-right">
 
-                <div class="topbar-right">
+        <div class="date-display workspace-date" aria-label="Current date">
 
-                    <!-- CURRENT DATE -->
-                    <div class="date-display">
+            <span class="workspace-date-icon" aria-hidden="true"></span>
 
-                        <span class="date-icon" aria-hidden="true">▦</span>
+            <span id="currentDate">Loading date...</span>
 
-                        <span id="currentDate">
-                            Loading date...
-                        </span>
+        </div>
 
-                    </div>
+        <div class="theme-switcher workspace-theme-switcher"
+             role="group"
+             aria-label="Appearance">
 
-                    <!-- THEME SELECTOR -->
-                    <div class="theme-switcher"
-                         role="group"
-                         aria-label="Appearance">
+            <button type="button"
+                    class="theme-option theme-button active"
+                    id="dayThemeButton"
+                    data-theme-choice="day"
+                    aria-label="Use day theme"
+                    aria-pressed="true"
+                    title="Day theme">
 
-                        <button type="button"
-                                class="theme-option"
-                                id="dayThemeButton"
-                                data-theme-choice="day"
-                                aria-pressed="true">
+                <span aria-hidden="true">&#9728;</span>
+                <span>Day</span>
 
-                            <span aria-hidden="true">☀</span>
-                            <span>Day</span>
+            </button>
 
-                        </button>
+            <button type="button"
+                    class="theme-option theme-button"
+                    id="nightThemeButton"
+                    data-theme-choice="night"
+                    aria-label="Use night theme"
+                    aria-pressed="false"
+                    title="Night theme">
 
-                        <button type="button"
-                                class="theme-option"
-                                id="nightThemeButton"
-                                data-theme-choice="night"
-                                aria-pressed="false">
+                <span aria-hidden="true">&#9790;</span>
+                <span>Night</span>
 
-                            <span aria-hidden="true">☾</span>
-                            <span>Night</span>
+            </button>
 
-                        </button>
+        </div>
 
-                    </div>
+    </div>
 
-                </div>
-
-            </header>
+</header>
 
             <!-- HABITS PAGE CONTENT -->
             <main class="habits-content">
@@ -317,7 +316,7 @@
                                 Active habits
                             </span>
 
-                            <span class="stat-icon" aria-hidden="true">↻</span>
+                            <span class="stat-icon" aria-hidden="true">&#8635;</span>
 
                         </div>
 
@@ -338,7 +337,7 @@
                                 Completed today
                             </span>
 
-                            <span class="stat-icon" aria-hidden="true">✓</span>
+                            <span class="stat-icon" aria-hidden="true">&#10003;</span>
 
                         </div>
 
@@ -359,7 +358,7 @@
                                 Today's progress
                             </span>
 
-                            <span class="stat-icon" aria-hidden="true">↗</span>
+                            <span class="stat-icon" aria-hidden="true">&#8599;</span>
 
                         </div>
 
@@ -423,7 +422,7 @@
                          hidden>
 
                         <div class="empty-state-icon" aria-hidden="true">
-                            ↻
+                            &#8635;
                         </div>
 
                         <h3>Your routine starts here</h3>
@@ -464,7 +463,7 @@
 
                         </span>
 
-                        <span class="toggle-arrow" aria-hidden="true">⌄</span>
+                        <span class="toggle-arrow" aria-hidden="true">&#8964;</span>
 
                     </button>
 
@@ -519,7 +518,7 @@
                                     type="button"
                                     aria-label="Close dialog">
 
-                                ×
+                                &#215;
 
                             </button>
 
@@ -698,7 +697,7 @@
                                     type="button"
                                     aria-label="Close history">
 
-                                ×
+                                &#215;
 
                             </button>
 
@@ -778,7 +777,7 @@
                 <footer class="habits-footer">
 
                     <p>
-                        StudyTrack V2 · Progress through consistency.
+                        StudyTrack V2 &#183; Progress through consistency.
                     </p>
 
                 </footer>

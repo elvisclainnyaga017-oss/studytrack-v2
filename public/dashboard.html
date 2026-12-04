@@ -28,9 +28,10 @@
     <script src="js/dashboard.js" defer></script>
     <script src="/js/sidebar-account.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/workspace-header.css">
 </head>
 
-<body>
+<body class="workspace-page">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDB8DPM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -72,7 +73,7 @@
                    aria-current="page"
                    data-tooltip="Dashboard">
 
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true">&#8962;</span>
                     <span>Dashboard</span>
 
                 </a>
@@ -81,7 +82,7 @@
                    class="nav-link"
                    data-tooltip="My Goals">
 
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true">&#9678;</span>
                     <span>My Goals</span>
 
                 </a>
@@ -90,7 +91,7 @@
                    class="nav-link"
                    data-tooltip="Habits">
 
-                    <span class="nav-icon" aria-hidden="true">↻</span>
+                    <span class="nav-icon" aria-hidden="true">&#8635;</span>
                     <span>Habits</span>
 
                 </a>
@@ -99,7 +100,7 @@
                    class="nav-link"
                    data-tooltip="Tasks">
 
-                    <span class="nav-icon" aria-hidden="true">☷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9783;</span>
                     <span>Tasks</span>
 
                 </a>
@@ -108,7 +109,7 @@
                    class="nav-link"
                    data-tooltip="Reminders">
 
-                    <span class="nav-icon" aria-hidden="true">♧</span>
+                    <span class="nav-icon" aria-hidden="true">&#9831;</span>
                     <span>Reminders</span>
 
                 </a>
@@ -117,7 +118,7 @@
                    class="nav-link"
                    data-tooltip="Focus Timer">
 
-                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9719;</span>
                     <span>Focus Timer</span>
 
                 </a>
@@ -130,7 +131,7 @@
 
                 <div class="sidebar-tip">
 
-                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <span class="tip-icon" aria-hidden="true">&#10022;</span>
 
                     <p class="tip-heading">A little reminder</p>
 
@@ -158,7 +159,7 @@
 
                     </span>
 
-                    <span class="profile-arrow" aria-hidden="true">›</span>
+                    <span class="profile-arrow" aria-hidden="true">&#8250;</span>
 
                 </a>
 
@@ -171,7 +172,7 @@
                         id="logoutButton"
                         data-tooltip="Log out">
 
-                    <span class="nav-icon" aria-hidden="true">↪</span>
+                    <span class="nav-icon" aria-hidden="true">&#8618;</span>
 
                     <span class="sidebar-logout-text">Log out</span>
 
@@ -189,82 +190,81 @@
 
             <!-- HEADER -->
 
-            <header class="topbar">
+            <header class="topbar workspace-header">
 
-                <div class="topbar-left">
+    <div class="topbar-left workspace-header-left">
 
-                    <button type="button"
-                            class="menu-button"
-                            id="menuButton"
-                            aria-label="Toggle navigation"
-                            aria-controls="sidebar"
-                            aria-expanded="true">
+        <button type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
 
-                        <span></span>
-                        <span></span>
-                        <span></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
 
-                    </button>
+        </button>
 
-                    <div class="breadcrumb">
+        <div class="workspace-heading">
 
-                        <span>Workspace</span>
+            <div class="workspace-breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span>
+                <span class="workspace-breadcrumb-divider" aria-hidden="true">/</span>
+            </div>
 
-                        <span class="breadcrumb-divider">/</span>
+            <h1 class="workspace-page-title">Dashboard</h1>
 
-                        <strong>Dashboard</strong>
+        </div>
 
-                    </div>
+    </div>
 
-                </div>
+    <div class="topbar-right workspace-header-right">
 
-                <div class="topbar-right">
+        <div class="date-display workspace-date" aria-label="Current date">
 
-                    <div class="date-display">
+            <span class="workspace-date-icon" aria-hidden="true"></span>
 
-                        <span class="date-icon" aria-hidden="true">▦</span>
+            <span id="currentDate">Loading date...</span>
 
-                        <span id="currentDate">
-                            Loading date...
-                        </span>
+        </div>
 
-                    </div>
+        <div class="theme-switcher workspace-theme-switcher"
+             role="group"
+             aria-label="Appearance">
 
-                    <!-- DAY / NIGHT THEME SELECTOR -->
+            <button type="button"
+                    class="theme-option theme-button active"
+                    id="dayThemeButton"
+                    data-theme-choice="day"
+                    aria-label="Use day theme"
+                    aria-pressed="true"
+                    title="Day theme">
 
-                    <div class="theme-switcher"
-                         role="group"
-                         aria-label="Appearance">
+                <span aria-hidden="true">&#9728;</span>
+                <span>Day</span>
 
-                        <button type="button"
-                                class="theme-option"
-                                id="dayThemeButton"
-                                data-theme-choice="day"
-                                aria-pressed="true">
+            </button>
 
-                            <span aria-hidden="true">☀</span>
-                            <span>Day</span>
+            <button type="button"
+                    class="theme-option theme-button"
+                    id="nightThemeButton"
+                    data-theme-choice="night"
+                    aria-label="Use night theme"
+                    aria-pressed="false"
+                    title="Night theme">
 
-                        </button>
+                <span aria-hidden="true">&#9790;</span>
+                <span>Night</span>
 
-                        <button type="button"
-                                class="theme-option"
-                                id="nightThemeButton"
-                                data-theme-choice="night"
-                                aria-pressed="false">
+            </button>
 
-                            <span aria-hidden="true">☾</span>
-                            <span>Night</span>
+        </div>
 
-                        </button>
+    </div>
 
-                    </div>
-
-                    <!-- LOGOUT HAS BEEN MOVED TO THE SIDEBAR -->
-
-                </div>
-
-            </header>
+</header>
 
             <!-- PAGE CONTENT -->
 
@@ -299,7 +299,7 @@
 
                         <div class="decoration-circle decoration-circle-two"></div>
 
-                        <div class="decoration-symbol">✦</div>
+                        <div class="decoration-symbol">&#10022;</div>
 
                     </div>
 
@@ -345,7 +345,7 @@
                             <div class="overview-card-top">
 
                                 <span class="overview-icon goals-icon"
-                                      aria-hidden="true">◎</span>
+                                      aria-hidden="true">&#9678;</span>
 
                                 <span class="card-label">
                                     PERSONAL GROWTH
@@ -360,7 +360,7 @@
                             </p>
 
                             <a href="/goals.html" class="card-link">
-                                Explore goals <span aria-hidden="true">→</span>
+                                Explore goals <span aria-hidden="true">&#8594;</span>
                             </a>
 
                         </article>
@@ -372,7 +372,7 @@
                             <div class="overview-card-top">
 
                                 <span class="overview-icon habits-icon"
-                                      aria-hidden="true">↻</span>
+                                      aria-hidden="true">&#8635;</span>
 
                                 <span class="card-label">
                                     DAILY ROUTINE
@@ -387,7 +387,7 @@
                             </p>
 
                             <a href="/habits.html" class="card-link">
-                                View habits <span aria-hidden="true">→</span>
+                                View habits <span aria-hidden="true">&#8594;</span>
                             </a>
 
                         </article>
@@ -399,7 +399,7 @@
                             <div class="overview-card-top">
 
                                 <span class="overview-icon tasks-icon"
-                                      aria-hidden="true">☷</span>
+                                      aria-hidden="true">&#9783;</span>
 
                                 <span class="card-label">
                                     STAY ORGANISED
@@ -414,7 +414,7 @@
                             </p>
 
                             <a href="/tasks.html" class="card-link">
-                                Manage tasks <span aria-hidden="true">→</span>
+                                Manage tasks <span aria-hidden="true">&#8594;</span>
                             </a>
 
                         </article>
@@ -426,7 +426,7 @@
                             <div class="overview-card-top">
 
                                 <span class="overview-icon focus-icon"
-                                      aria-hidden="true">◷</span>
+                                      aria-hidden="true">&#9719;</span>
 
                                 <span class="card-label">
                                     DEEP WORK
@@ -441,7 +441,7 @@
                             </p>
 
                             <a href="/focus.html" class="card-link">
-                                Start focusing <span aria-hidden="true">→</span>
+                                Start focusing <span aria-hidden="true">&#8594;</span>
                             </a>
 
                         </article>
@@ -457,7 +457,7 @@
                     <div class="getting-started-card">
 
                         <div class="getting-started-icon"
-                             aria-hidden="true">✦</div>
+                             aria-hidden="true">&#10022;</div>
 
                         <div class="getting-started-copy">
 
@@ -477,7 +477,7 @@
 
                         <a href="/goals.html" class="primary-button">
                             Explore your goals
-                            <span aria-hidden="true">→</span>
+                            <span aria-hidden="true">&#8594;</span>
                         </a>
 
                     </div>
@@ -493,7 +493,7 @@
                         <div class="account-information-heading">
 
                             <span class="account-icon"
-                                  aria-hidden="true">◉</span>
+                                  aria-hidden="true">&#9673;</span>
 
                             <div>
 
@@ -528,7 +528,7 @@
                         </div>
 
                         <a href="/profile.html" class="account-profile-link">
-                            View profile <span aria-hidden="true">→</span>
+                            View profile <span aria-hidden="true">&#8594;</span>
                         </a>
 
                     </div>
@@ -541,7 +541,7 @@
 
                     <p>
                         <span class="footer-brand">StudyTrack</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">&#183;</span>
                         Build better routines, one day at a time.
                     </p>
 

@@ -25,9 +25,10 @@
     <script src="/js/reminders.js" defer></script>
     <script src="/js/sidebar-account.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/workspace-header.css">
 </head>
 
-<body class="reminders-document">
+<body class="reminders-document workspace-page">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVDB8DPM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -61,7 +62,7 @@
                    class="nav-link"
                    data-tooltip="Dashboard">
 
-                    <span class="nav-icon" aria-hidden="true">⌂</span>
+                    <span class="nav-icon" aria-hidden="true">&#8962;</span>
                     <span>Dashboard</span>
                 </a>
 
@@ -69,7 +70,7 @@
                    class="nav-link"
                    data-tooltip="My Goals">
 
-                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    <span class="nav-icon" aria-hidden="true">&#9678;</span>
                     <span>My Goals</span>
                 </a>
 
@@ -77,7 +78,7 @@
                    class="nav-link"
                    data-tooltip="Habits">
 
-                    <span class="nav-icon" aria-hidden="true">↻</span>
+                    <span class="nav-icon" aria-hidden="true">&#8635;</span>
                     <span>Habits</span>
                 </a>
 
@@ -85,7 +86,7 @@
                    class="nav-link"
                    data-tooltip="Tasks">
 
-                    <span class="nav-icon" aria-hidden="true">☷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9783;</span>
                     <span>Tasks</span>
                 </a>
 
@@ -94,7 +95,7 @@
                    aria-current="page"
                    data-tooltip="Reminders">
 
-                    <span class="nav-icon" aria-hidden="true">♧</span>
+                    <span class="nav-icon" aria-hidden="true">&#9831;</span>
                     <span>Reminders</span>
                 </a>
 
@@ -102,7 +103,7 @@
                    class="nav-link"
                    data-tooltip="Focus Timer">
 
-                    <span class="nav-icon" aria-hidden="true">◷</span>
+                    <span class="nav-icon" aria-hidden="true">&#9719;</span>
                     <span>Focus Timer</span>
                 </a>
 
@@ -112,7 +113,7 @@
 
                 <div class="sidebar-tip">
 
-                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <span class="tip-icon" aria-hidden="true">&#10022;</span>
 
                     <p class="tip-heading">A little reminder</p>
 
@@ -134,14 +135,14 @@
                         <small>View your profile</small>
                     </span>
 
-                    <span class="profile-arrow" aria-hidden="true">›</span>
+                    <span class="profile-arrow" aria-hidden="true">&#8250;</span>
                 </a>
 
                 <button type="button"
                         class="logout-button sidebar-logout"
                         id="logoutButton">
 
-                    ↪ Sign out
+                    &#8618; Sign out
                 </button>
 
             </div>
@@ -156,77 +157,81 @@
 
             <!-- TOP BAR -->
 
-            <header class="topbar">
+            <header class="topbar workspace-header">
 
-                <div class="topbar-left">
+    <div class="topbar-left workspace-header-left">
 
-                    <button class="menu-button"
-                            id="sidebarToggle"
-                            type="button"
-                            aria-label="Toggle sidebar"
-                            aria-expanded="true"
-                            aria-controls="sidebar">
+        <button type="button"
+                class="menu-button"
+                id="sidebarToggle"
+                aria-label="Toggle sidebar"
+                aria-controls="sidebar"
+                aria-expanded="true">
 
-                        <span class="menu-line" aria-hidden="true"></span>
-                        <span class="menu-line" aria-hidden="true"></span>
-                        <span class="menu-line" aria-hidden="true"></span>
-                    </button>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
 
-                    <div class="breadcrumb" aria-label="Breadcrumb">
+        </button>
 
-                        <span>Workspace</span>
+        <div class="workspace-heading">
 
-                        <span class="breadcrumb-separator"
-                              aria-hidden="true">/</span>
+            <div class="workspace-breadcrumb" aria-label="Breadcrumb">
+                <span>Workspace</span>
+                <span class="workspace-breadcrumb-divider" aria-hidden="true">/</span>
+            </div>
 
-                        <span class="breadcrumb-current">Reminders</span>
-                    </div>
+            <h1 class="workspace-page-title">Reminders</h1>
 
-                </div>
+        </div>
 
-                <div class="topbar-right">
+    </div>
 
-                    <div class="date-display">
+    <div class="topbar-right workspace-header-right">
 
-                        <span class="date-display-icon"
-                              aria-hidden="true">▦</span>
+        <div class="date-display workspace-date" aria-label="Current date">
 
-                        <span id="currentDate">Today</span>
-                    </div>
+            <span class="workspace-date-icon" aria-hidden="true"></span>
 
-                    <div class="theme-switcher"
-                         role="group"
-                         aria-label="Appearance">
+            <span id="currentDate">Loading date...</span>
 
-                        <button type="button"
-                                class="theme-option"
-                                id="dayThemeButton"
-                                data-theme-choice="day"
-                                aria-pressed="true"
-                                title="Day theme">
+        </div>
 
-                            <span aria-hidden="true">☀</span>
-                            <span>Day</span>
+        <div class="theme-switcher workspace-theme-switcher"
+             role="group"
+             aria-label="Appearance">
 
-                        </button>
+            <button type="button"
+                    class="theme-option theme-button active"
+                    id="dayThemeButton"
+                    data-theme-choice="day"
+                    aria-label="Use day theme"
+                    aria-pressed="true"
+                    title="Day theme">
 
-                        <button type="button"
-                                class="theme-option"
-                                id="nightThemeButton"
-                                data-theme-choice="night"
-                                aria-pressed="false"
-                                title="Night theme">
+                <span aria-hidden="true">&#9728;</span>
+                <span>Day</span>
 
-                            <span aria-hidden="true">☾</span>
-                            <span>Night</span>
+            </button>
 
-                        </button>
-                       
-                    </div>
+            <button type="button"
+                    class="theme-option theme-button"
+                    id="nightThemeButton"
+                    data-theme-choice="night"
+                    aria-label="Use night theme"
+                    aria-pressed="false"
+                    title="Night theme">
 
+                <span aria-hidden="true">&#9790;</span>
+                <span>Night</span>
 
-                </div>
-            </header>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
 
 
             <!-- =====================================
@@ -291,7 +296,7 @@
                             </span>
 
                             <span class="summary-card-icon"
-                                  aria-hidden="true">♧</span>
+                                  aria-hidden="true">&#9831;</span>
 
                         </div>
 
@@ -314,7 +319,7 @@
                             </span>
 
                             <span class="summary-card-icon"
-                                  aria-hidden="true">◷</span>
+                                  aria-hidden="true">&#9719;</span>
 
                         </div>
 
@@ -337,7 +342,7 @@
                             </span>
 
                             <span class="summary-card-icon"
-                                  aria-hidden="true">↗</span>
+                                  aria-hidden="true">&#8599;</span>
 
                         </div>
 
@@ -383,7 +388,7 @@
                             </span>
 
                             <span class="summary-card-icon"
-                                  aria-hidden="true">✓</span>
+                                  aria-hidden="true">&#10003;</span>
 
                         </div>
 
@@ -439,7 +444,7 @@
                         <div class="reminder-search-wrapper">
 
                             <span class="reminder-search-icon"
-                                  aria-hidden="true">⌕</span>
+                                  aria-hidden="true">&#8981;</span>
 
                             <input type="search"
                                    id="reminderSearch"
@@ -548,7 +553,7 @@
                          hidden>
 
                         <div class="empty-state-icon"
-                             aria-hidden="true">♧</div>
+                             aria-hidden="true">&#9831;</div>
 
                         <h3 id="reminderEmptyStateTitle">
                             No reminders yet
@@ -622,7 +627,7 @@
                     type="button"
                     aria-label="Close reminder form">
 
-                ×
+                &#215;
             </button>
 
         </div>
@@ -1020,4 +1025,3 @@
 
 </body>
 </html>
-

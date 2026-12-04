@@ -347,7 +347,7 @@ if (count === 0) {
 
         setTextContent(
             "emptyStateAddButton",
-            "＋ Create a task"
+            "+ Create a task"
         );
     } else {
         setTextContent("emptyStateTitle", "Your task list is ready");
@@ -359,7 +359,7 @@ if (count === 0) {
 
         setTextContent(
             "emptyStateAddButton",
-            "＋ Create your first task"
+            "+ Create your first task"
         );
     }
 
@@ -472,7 +472,7 @@ if (overdue) {
 /* Completion checkbox */
 
 const checkbox = createTaskButton({
-    text: completed ? "✓" : "",
+    text: completed ? "\u2713" : "",
     className: "task-checkbox",
     title: completed ? "Mark as pending" : "Mark as completed",
     ariaLabel: completed
@@ -528,8 +528,7 @@ metadata.appendChild(
 
 if (task.due_date) {
     const dueDate = createTaskElement("span", "task-due-date");
-
-    dueDate.appendChild(createTaskElement("span", "", "◷"));
+    dueDate.appendChild(createTaskElement("span", "", "\u25F7"));
 
     dueDate.appendChild(
         document.createTextNode(
@@ -541,13 +540,13 @@ if (task.due_date) {
         dueDate.classList.add("is-overdue");
 
         dueDate.appendChild(
-            document.createTextNode(" · Overdue")
+            document.createTextNode(" \u00B7 Overdue")
         );
     } else if (isDueToday(task.due_date)) {
         dueDate.classList.add("is-today");
 
         dueDate.appendChild(
-            document.createTextNode(" · Due today")
+            document.createTextNode(" \u00B7 Due today")
         );
     }
 
@@ -562,7 +561,7 @@ card.appendChild(main);
 const actions = createTaskElement("div", "task-actions");
 
 const editButton = createTaskButton({
-    text: "✎",
+    text: "\u270E",
     className: "task-action-button edit-task-button",
     title: "Edit task",
     ariaLabel: `Edit ${ task.title }`
@@ -575,7 +574,7 @@ editButton.addEventListener("click", () => {
 actions.appendChild(editButton);
 
 const deleteButton = createTaskButton({
-    text: "×",
+    text: "\u00D7",
     className: "task-action-button delete-task-button",
     title: "Delete task",
     ariaLabel: `Delete ${ task.title }`
@@ -928,7 +927,7 @@ if (status) {
 
 if (statusField) {
     statusField.value = "pending";
-    statusField.hidden = true;
+    statusField.hidden = false;
 }
 
 clearTaskFormError();
@@ -1142,7 +1141,8 @@ const taskData = {
     title,
     description,
     due_date: dueDate || null,
-    priority
+    priority,
+    status
 };
 
 const editingId = TasksApp.editingTaskId;
