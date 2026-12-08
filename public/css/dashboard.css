@@ -1308,9 +1308,12 @@ button:disabled {
         transform: translateX(0);
     }
 
-    .app-layout.sidebar-open .main-area {
-        margin-left: 0;
-    }
+   .app-layout.sidebar-open .main-area {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-width: 0;
+    box-sizing: border-box;
+}
 
     .app-layout.sidebar-open::after {
         position: fixed;

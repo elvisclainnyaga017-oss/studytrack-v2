@@ -4,14 +4,20 @@
    Applies to all seven authenticated workspace pages
    ========================================================= */
 
+/* =========================================================
+   1. HEADER CONTAINER
+   ========================================================= */
+
 html body.workspace-page header.workspace-header {
     box-sizing: border-box;
     width: 100%;
     min-height: 82px;
     padding: 14px 28px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
     gap: 24px;
     position: sticky;
     top: 0;
@@ -22,8 +28,15 @@ html body.workspace-page header.workspace-header {
     font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
+/* =========================================================
+   2. LEFT SECTION
+   Menu button and page heading
+   ========================================================= */
+
 html body.workspace-page .workspace-header-left {
+    box-sizing: border-box;
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 17px;
     min-width: 0;
@@ -31,6 +44,7 @@ html body.workspace-page .workspace-header-left {
 }
 
 html body.workspace-page .workspace-header .menu-button {
+    box-sizing: border-box;
     width: 42px;
     height: 42px;
     min-width: 42px;
@@ -48,13 +62,13 @@ html body.workspace-page .workspace-header .menu-button {
     cursor: pointer;
 }
 
-html body.workspace-page .workspace-header .menu-button span {
-    display: block;
-    width: 17px;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-}
+    html body.workspace-page .workspace-header .menu-button span {
+        display: block;
+        width: 17px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
 
 html body.workspace-page .workspace-heading {
     display: flex;
@@ -89,17 +103,47 @@ html body.workspace-page .workspace-page-title {
     letter-spacing: -0.025em;
 }
 
+/* =========================================================
+   3. RIGHT SECTION
+   Date and theme controls
+   ========================================================= */
+
 html body.workspace-page .workspace-header-right {
+    box-sizing: border-box;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: nowrap;
     gap: 22px;
     flex: 0 0 auto;
     min-width: 0;
 }
 
-html body.workspace-page .workspace-date {
+/* Explicitly override legacy topbar layout rules. */
+
+html body.workspace-page header.workspace-header .topbar-left {
+    flex-wrap: nowrap;
+}
+
+html body.workspace-page header.workspace-header .topbar-right {
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+/* =========================================================
+   4. DATE DISPLAY
+   ========================================================= */
+
+html body.workspace-page .workspace-date {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     gap: 9px;
@@ -122,35 +166,41 @@ html body.workspace-page .workspace-date-icon {
     font-size: 0;
 }
 
-html body.workspace-page .workspace-date-icon::before {
-    content: "";
-    width: 12px;
-    height: 11px;
-    border: 1.5px solid currentColor;
-    border-radius: 3px;
-    position: absolute;
-    top: 2px;
-    left: 1px;
-    background:
-        linear-gradient(currentColor, currentColor) 0 3px / 100% 1px no-repeat;
-}
+    html body.workspace-page .workspace-date-icon::before {
+        content: "";
+        width: 12px;
+        height: 11px;
+        border: 1.5px solid currentColor;
+        border-radius: 3px;
+        position: absolute;
+        top: 2px;
+        left: 1px;
+        background: linear-gradient(currentColor, currentColor) 0 3px / 100% 1px no-repeat;
+    }
 
-html body.workspace-page .workspace-date-icon::after {
-    content: "";
-    width: 2px;
-    height: 4px;
-    position: absolute;
-    top: 0;
-    left: 4px;
-    border-radius: 2px;
-    background: currentColor;
-    box-shadow: 5px 0 0 currentColor;
-}
+    html body.workspace-page .workspace-date-icon::after {
+        content: "";
+        width: 2px;
+        height: 4px;
+        position: absolute;
+        top: 0;
+        left: 4px;
+        border-radius: 2px;
+        background: currentColor;
+        box-shadow: 5px 0 0 currentColor;
+    }
+
+/* =========================================================
+   5. DAY / NIGHT SWITCHER
+   ========================================================= */
 
 html body.workspace-page .workspace-theme-switcher {
+    box-sizing: border-box;
     display: inline-flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-wrap: nowrap;
     gap: 3px;
     flex: 0 0 auto;
     padding: 4px;
@@ -159,44 +209,56 @@ html body.workspace-page .workspace-theme-switcher {
     background: var(--surface-soft, #fbfefb);
 }
 
-html body.workspace-page .workspace-theme-switcher button {
-    min-height: 34px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 0 11px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-secondary, #53665a);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
-}
+    html body.workspace-page .workspace-theme-switcher button {
+        box-sizing: border-box;
+        min-height: 34px;
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 0 11px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-secondary, #53665a);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
 
-html body.workspace-page .workspace-theme-switcher button.active,
-html body.workspace-page .workspace-theme-switcher button[aria-pressed="true"] {
-    background: var(--green-800, var(--green, #004225));
-    color: #ffffff;
-}
+        html body.workspace-page .workspace-theme-switcher button.active,
+        html body.workspace-page .workspace-theme-switcher button[aria-pressed="true"] {
+            background: var(--green-800, var(--green, #004225));
+            color: #ffffff;
+        }
 
-html body.workspace-page .workspace-theme-switcher button:focus-visible,
-html body.workspace-page .workspace-header .menu-button:focus-visible {
-    outline: 2px solid var(--green-700, #075b37);
-    outline-offset: 3px;
-}
+        html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not([aria-pressed="true"]) {
+            background: var(--green-soft, #eaf3eb);
+            color: var(--green-800, var(--green, #004225));
+        }
 
-html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not([aria-pressed="true"]) {
-    background: var(--green-soft, #eaf3eb);
-    color: var(--green-800, var(--green, #004225));
-}
+        /* =========================================================
+   6. KEYBOARD ACCESSIBILITY
+   ========================================================= */
 
-/* Tablet layouts */
+        html body.workspace-page .workspace-theme-switcher button:focus-visible,
+        html body.workspace-page .workspace-header .menu-button:focus-visible {
+            outline: 2px solid var(--green-700, #075b37);
+            outline-offset: 3px;
+        }
+
+/* =========================================================
+   7. TABLET LAYOUT
+   Keep the header horizontal.
+   ========================================================= */
+
 @media (max-width: 900px) {
+
     html body.workspace-page header.workspace-header {
         padding-left: 20px;
         padding-right: 20px;
@@ -212,8 +274,14 @@ html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not
     }
 }
 
-/* Phone layouts: title on first row, date and themes on second row */
+/* =========================================================
+   8. PHONE LAYOUT
+   Row 1: Menu and page heading
+   Row 2: Date and theme controls
+   ========================================================= */
+
 @media (max-width: 600px) {
+
     html body.workspace-page header.workspace-header {
         min-height: 0;
         padding: 12px 15px;
@@ -242,7 +310,7 @@ html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not
         font-size: 17px;
     }
 
-    html body.workspace-page .workspace-header-right {
+    html body.workspace-page header.workspace-header .workspace-header-right.topbar-right {
         display: contents;
     }
 
@@ -260,15 +328,19 @@ html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not
         justify-self: end;
     }
 
-    html body.workspace-page .workspace-theme-switcher button {
-        min-height: 32px;
-        padding: 0 9px;
-        font-size: 11px;
-    }
+        html body.workspace-page .workspace-theme-switcher button {
+            min-height: 32px;
+            padding: 0 9px;
+            font-size: 11px;
+        }
 }
 
-/* Very narrow phones */
+/* =========================================================
+   9. VERY NARROW PHONES
+   ========================================================= */
+
 @media (max-width: 360px) {
+
     html body.workspace-page header.workspace-header {
         padding-left: 11px;
         padding-right: 11px;
@@ -287,3 +359,12 @@ html body.workspace-page .workspace-theme-switcher button:hover:not(.active):not
         font-size: 10px;
     }
 }
+
+/* Keep the workspace sidebar above the header */
+html body.workspace-page .sidebar {
+    z-index: 200;
+}
+
+/* =========================================================
+   END OF SHARED WORKSPACE HEADER
+   ========================================================= */
