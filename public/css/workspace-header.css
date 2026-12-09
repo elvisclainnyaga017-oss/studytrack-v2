@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    STUDYTRACK V2
    SHARED WORKSPACE HEADER
    Applies to all seven authenticated workspace pages
@@ -366,5 +366,35 @@ html body.workspace-page .sidebar {
 }
 
 /* =========================================================
+/* SHARED SIDEBAR LOGOUT ICON */
+.sidebar-logout .logout-icon {
+    display: grid;
+    flex: 0 0 25px;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    color: #a8cbb6;
+}
+
+.sidebar-logout .logout-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+/* SHARED COLLAPSED SIDEBAR LOGOUT LAYOUT */
+.app-layout.sidebar-collapsed .sidebar-logout,
+.sidebar.sidebar-collapsed .sidebar-logout,
+.focus-app-layout.sidebar-collapsed .sidebar-logout {
+    justify-content: center;
+    gap: 0;
+}
+
+.app-layout.sidebar-collapsed .sidebar-logout .sidebar-logout-text,
+.sidebar.sidebar-collapsed .sidebar-logout .sidebar-logout-text,
+.focus-app-layout.sidebar-collapsed .sidebar-logout .sidebar-logout-text {
+    display: none !important;
+}
+
    END OF SHARED WORKSPACE HEADER
    ========================================================= */

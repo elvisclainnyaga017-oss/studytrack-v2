@@ -118,7 +118,7 @@
                 <button type="button"
                         class="logout-button sidebar-logout"
                         id="logoutButton">
-                    &#8618; Sign out
+                    <span class="logout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 8l4 4-4 4m4-4H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sidebar-logout-text">Sign out</span>
                 </button>
             </div>
         </aside>
@@ -753,9 +753,9 @@
                                     ) {
                                         if (sidebar) {
                                             const isOpen =
-                                                sidebar.classList.contains("sidebar-open");
+                                                layout.classList.contains("sidebar-open");
 
-                                            sidebar.classList.toggle(
+                                            layout.classList.toggle(
                                                 "sidebar-open",
                                                 !isOpen
                                             );
@@ -789,11 +789,11 @@
 
                                 if (
                                     window.matchMedia("(max-width: 850px)").matches &&
-                                    sidebar.classList.contains("sidebar-open") &&
+                                    layout.classList.contains("sidebar-open") &&
                                     !sidebar.contains(target) &&
                                     !toggle.contains(target)
                                 ) {
-                                    sidebar.classList.remove("sidebar-open");
+                                    layout.classList.remove("sidebar-open");
 
                                     toggle.setAttribute("aria-expanded", "false");
                                 }
@@ -804,7 +804,7 @@
                                     window.matchMedia("(min-width: 851px)").matches &&
                                     sidebar
                                 ) {
-                                    sidebar.classList.remove("sidebar-open");
+                                    layout.classList.remove("sidebar-open");
 
                                     const isCollapsed = Boolean(
                                         layout &&
